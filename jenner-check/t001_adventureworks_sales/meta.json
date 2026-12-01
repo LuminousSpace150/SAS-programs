@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_adventureworks_sales",
+  "source_file": "Project  Adventure Works Product Sales Analysis/BAN130-Project25Jul-V6 (1).sas",
+  "source_blob_sha": "3e4c6d1fb12cd36f9fe3eb986cd32a401f3d31b5",
+  "source_commit": "f6f51ad1eba64a85146b1a4fa243b35928bec3d7",
+  "notes": "Adventure Works product sales analysis (import, clean, merge, summarize, report, sgplot). The two xlsx Proc Imports are replaced with small inline datalines mock tables (character columns, as xlsx import yields); libname path redirected to '.'; all cleaning/merge/summary/print/sgplot steps unchanged."
+}

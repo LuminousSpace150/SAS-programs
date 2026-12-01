@@ -1,0 +1,527 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*********************************************************************************/
+5          /*NCC BAN130 Project: Group 8
+6          Project Name: Adventure Works Product Sales Analysis
+7          Team Members: Aaron, Goushalya,Parin, Sambhav, Sidek
+8          Date: July 20, 2021*/
+9          /*********************************************************************************/
+10
+11         /****************************  STEP 1 - Data Import ******************************/
+12
+13         libname AdvWorks '.';
+NOTE: Library ADVWORKS assigned path=..
+14
+15         /*Creating Product dataset from the available data file*/
+16
+17         /* Mock stand-in for AdventureWorks.xlsx, sheet Product (all columns character, as read from xlsx) */
+18         Data AdvWorks.Product;
+19         	infile datalines dlm='|' dsd truncover;
+20         	length ProductID $4 Name $40 ProductNumber $12 Color $8 ListPrice $12 Size $4;
+21         	input ProductID Name ProductNumber Color ListPrice Size;
+22         	datalines;
+33         ;
+34         Run;
+NOTE: DATA ADVWORKS.PRODUCT
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set ADVWORKS.PRODUCT has 10 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35
+36         Title "Listing of Product";
+37         Proc Print Data=AdvWorks.Product(obs=5);
+38         Run;
+NOTE: PROC PRINT data=ADVWORKS.PRODUCT
+
+NOTE: PROC PRINT completed: 5 observations printed, 6 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.PRODUCT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39
+40         Title "Contents and Description for Product";
+41         Proc Contents Data = AdvWorks.Product;
+42         Run;
+NOTE: PROC CONTENTS data=ADVWORKS.PRODUCT
+
+43
+44         /*Creating SalesOrderDetail dataset from the available data file*/
+45
+46         /* Mock stand-in for AdventureWorks.xlsx, sheet SalesOrderDetail (all columns character, as read from xlsx) */
+47         Data AdvWorks.SalesOrderDetail;
+48         	infile datalines dlm='|' dsd truncover;
+49         	length SalesOrderID $6 SalesOrderDetailID $6 OrderQty $4 ProductID $4 UnitPrice $14 LineTotal $14 ModifiedDate $10;
+50         	input SalesOrderID SalesOrderDetailID OrderQty ProductID UnitPrice LineTotal ModifiedDate;
+51         	datalines;
+64         ;
+65         Run;
+NOTE: DATA ADVWORKS.SALESORDERDETAIL
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set ADVWORKS.SALESORDERDETAIL has 12 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         Title "Listing of SalesOrderDetail";
+68         Proc Print Data=AdvWorks.SalesOrderDetail(obs=5);
+69         Run;
+NOTE: PROC PRINT data=ADVWORKS.SALESORDERDETAIL
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESORDERDETAIL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         Title "Contents and Description for SalesOrderDetail";
+72         Proc Contents Data =AdvWorks.SalesOrderDetail;
+73         Run;
+NOTE: PROC CONTENTS data=ADVWORKS.SALESORDERDETAIL
+
+74
+75         /****************************  STEP 2 - Data Cleaning ******************************/
+76
+77         /****************************    2.1 Product_Clean    ******************************/
+78
+79         /*Creating Product_Clean dataset with selected variables from Product dataset*/
+80
+81         Data AdvWorks.Product_Clean;
+82         	Set AdvWorks.Product (Keep=ProductID Name ProductNumber Color ListPrice);
+83         Run;
+NOTE: DATA ADVWORKS.PRODUCT_CLEAN
+
+
+NOTE: There were 10 observations read from the data set ADVWORKS.PRODUCT.
+NOTE: The data set ADVWORKS.PRODUCT_CLEAN has 10 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84
+85         Title "Listing of Product_Clean";
+86         Proc Print Data=AdvWorks.Product_Clean(obs=5);
+87         Run;
+NOTE: PROC PRINT data=ADVWORKS.PRODUCT_CLEAN
+
+NOTE: PROC PRINT completed: 5 observations printed, 5 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+88
+89         Title "Contents and Description for Product";
+90         Proc Contents Data = AdvWorks.Product_Clean varnum;
+91         Run;
+NOTE: PROC CONTENTS data=ADVWORKS.PRODUCT_CLEAN
+
+92
+93         /*Replacing Missing Values in Color variable by 'NA' */
+94
+95         Data AdvWorks.Product_Clean;
+96         	Set AdvWorks.Product_Clean;
+97         	If missing(color) then Color='NA';
+98         Run;
+NOTE: DATA ADVWORKS.PRODUCT_CLEAN
+
+
+NOTE: There were 10 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: The data set ADVWORKS.PRODUCT_CLEAN has 10 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99
+100        /* Checking frequency of Color variable after missing values are replaced with 'NA' */
+101        Proc Freq Data = AdvWorks.Product_Clean;
+102        	Table Color;
+103        Run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+104
+105        /* Inference : 248 missing values in Color variable are replaced by 'NA' */
+106
+107        /* Converting ListPrice variable to numeric datatype and formatting */
+108
+109        Data AdvWorks.Product_Clean;
+110        	Set AdvWorks.Product_Clean;
+111        	ListPrice_num=input(ListPrice,dollar20.2);
+112        	format ListPrice_num dollar20.2;
+113        	drop ListPrice;
+114        rename ListPrice_num=ListPrice;
+115        Run;
+NOTE: DATA ADVWORKS.PRODUCT_CLEAN
+
+
+NOTE: There were 10 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: The data set ADVWORKS.PRODUCT_CLEAN has 10 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        Title "Listing of Product_Clean";
+118        Proc Print Data=AdvWorks.Product_Clean(obs=5);
+119        Run;
+NOTE: PROC PRINT data=ADVWORKS.PRODUCT_CLEAN
+
+NOTE: PROC PRINT completed: 5 observations printed, 5 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+120
+121
+122        /****************************    2.2 SalesOrderDetail_Clean    ******************************/
+123
+124        /*Creating SalesOrderDetail_Clean dataset with selected variables from SalesOrderDetail dataset*/
+125
+126        Data AdvWorks.SalesOrderDetail_Clean;
+127        	Set AdvWorks.SalesOrderDetail (Keep=SalesOrderID SalesOrderDetailID OrderQty ProductID UnitPrice LineTotal ModifiedDate);
+128        Run;
+NOTE: DATA ADVWORKS.SALESORDERDETAIL_CLEAN
+
+
+NOTE: There were 12 observations read from the data set ADVWORKS.SALESORDERDETAIL.
+NOTE: The data set ADVWORKS.SALESORDERDETAIL_CLEAN has 12 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+129
+130        Title "Listing of SalesOrderDetail_Clean";
+131        Proc Print Data=AdvWorks.SalesOrderDetail_Clean(obs=5);
+132        Run;
+NOTE: PROC PRINT data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+133
+134        Title "Contents and Description for SalesOrderDetail";
+135        Proc Contents Data = AdvWorks.SalesOrderDetail_Clean varnum;
+136        Run;
+NOTE: PROC CONTENTS data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+137
+138        Data AdvWorks.SalesOrderDetail_Clean;
+139        	Set AdvWorks.SalesOrderDetail_Clean;
+140        	ModifiedDate_num=input(ModifiedDate,yymmdd10.);
+141        	UnitPrice_num=input(UnitPrice,dollar20.2);
+142        	LineTotal_num=input(LineTotal,dollar20.2);
+143        	OrderQty_num=input(OrderQty,3.);
+144        	format UnitPrice_num LineTotal_num dollar20.2;
+145        	format ModifiedDate_num mmddyy10.;
+146        	drop ModifiedDate UnitPrice LineTotal OrderQty;
+147        	rename ModifiedDate_num=ModifiedDate UnitPrice_num=UnitPrice LineTotal_num=LineTotal OrderQty_num=OrderQty;
+148        Run;
+NOTE: DATA ADVWORKS.SALESORDERDETAIL_CLEAN
+
+
+NOTE: There were 12 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: The data set ADVWORKS.SALESORDERDETAIL_CLEAN has 12 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+149
+150        Title "Listing of SalesOrderDetail_Clean";
+151        Proc Print Data=AdvWorks.SalesOrderDetail_Clean(obs=5);
+152        Run;
+NOTE: PROC PRINT data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+153
+154        Title "Contents and Description for SalesOrderDetail";
+155        Proc Contents Data = AdvWorks.SalesOrderDetail_Clean varnum;
+156        Run;
+NOTE: PROC CONTENTS data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+157
+158        /* Including date for year 2013 and 2014 in ModifiedDate */
+159        Data AdvWorks.SalesOrderDetail_Clean;
+160        	Set AdvWorks.SalesOrderDetail_Clean (where=(year(ModifiedDate) in (2013,2014)));
+161        Run;
+NOTE: DATA ADVWORKS.SALESORDERDETAIL_CLEAN
+
+
+NOTE: There were 11 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+      WHERE YEAR(ModifiedDate) in (2013, 2014);
+NOTE: The data set ADVWORKS.SALESORDERDETAIL_CLEAN has 11 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+162
+163        Title "Listing of SalesOrderDetail_Clean";
+164        Proc Print Data=AdvWorks.SalesOrderDetail_Clean(obs=5);
+165        Run;
+NOTE: PROC PRINT data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+166
+167        /**************************** STEP 3 - 	Joining and Merging ****************************/
+168
+169        /*****************************    3.1 Creating SalesDetails Dataset  *******************/
+170
+171        /*Sorting SalesOrderDetail_Clean by ProductID*/
+172        Proc Sort Data = AdvWorks.SalesOrderDetail_Clean;
+173            by ProductID;
+174        Run;
+NOTE: PROC SORT data=ADVWORKS.SALESORDERDETAIL_CLEAN
+
+NOTE: There were 11 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: The data set ADVWORKS.SALESORDERDETAIL_CLEAN has 11 observations and 7 variables.
+NOTE: PROC SORT statement used.
+175
+176        /*Sorting Product_Clean by ProductID*/
+177        Proc Sort Data = AdvWorks.Product_Clean;
+178            by ProductID;
+179        Run;
+NOTE: PROC SORT data=ADVWORKS.PRODUCT_CLEAN
+
+NOTE: There were 10 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: The data set ADVWORKS.PRODUCT_CLEAN has 10 observations and 5 variables.
+NOTE: PROC SORT statement used.
+180
+181        /*Create a SalesDetails dataset by joining SalesOrderDetail_Clean and Product_Clean datasets by ProductID*/
+182        Data AdvWorks.SalesDetails;
+183            merge  AdvWorks.SalesOrderDetail_Clean(in=DS1) AdvWorks.Product_Clean;
+184            by ProductID;
+185            if DS1;
+186            Drop SalesOrderID SalesOrderDetailID ProductNumber ListPrice;
+187        Run;
+NOTE: DATA ADVWORKS.SALESDETAILS
+
+
+NOTE: There were 11 observations read from the data set ADVWORKS.SALESORDERDETAIL_CLEAN.
+NOTE: There were 10 observations read from the data set ADVWORKS.PRODUCT_CLEAN.
+NOTE: The data set ADVWORKS.SALESDETAILS has 11 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+188
+189        Title "Listing of SalesDetails";
+190        Proc print data=AdvWorks.SalesDetails(obs=5);
+191        run;
+NOTE: PROC PRINT data=ADVWORKS.SALESDETAILS
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESDETAILS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+192
+193
+194        /**************************   3.2 Creating a SalesAnalysis Dataset  *********************/
+195
+196        Title "Creating SalesAnalysis Dataset with SubTotal SubOrderQty";
+197        Proc Summary Data=AdvWorks.SalesDetails;
+198        by ProductId;
+199            ID ModifiedDate UnitPrice LineTotal OrderQty Name Color;
+200            Var LineTotal OrderQty  ;
+201            Output out=AdvWorks.SalesAnalysis(Drop=_type_ _freq_) Sum=SubTotal SubOrderQty;
+202        Run;
+NOTE: PROC SUMMARY
+NOTE: Output dataset ADVWORKS.SALESANALYSIS has 8 observations and 9 variables.
+NOTE: PROC SUMMARY statement used.
+203
+204        /* Formatting SubTotal Variable */
+205        Data AdvWorks.SalesAnalysis;
+206        	Set AdvWorks.SalesAnalysis;
+207        	Format SubTotal dollar11.2;
+208        Run;
+NOTE: DATA ADVWORKS.SALESANALYSIS
+
+
+NOTE: There were 8 observations read from the data set ADVWORKS.SALESANALYSIS.
+NOTE: The data set ADVWORKS.SALESANALYSIS has 8 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+209
+210        Title "Listing of SalesAnalysis";
+211        Proc Print Data=AdvWorks.SalesAnalysis(Obs=5);
+212        run;
+NOTE: PROC PRINT data=ADVWORKS.SALESANALYSIS
+
+NOTE: PROC PRINT completed: 5 observations printed, 9 variables
+
+NOTE: There were 5 observations read from the data set ADVWORKS.SALESANALYSIS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+213
+214        /* Alternate Approach
+215        Data AdvWorks.SalesAnalysis;
+216        	Set Advworks.SalesDetails;
+217        	by ProductId;
+218        	if first.ProductId then SubTotal=0 ;
+219        		Subtotal+ LineTotal ;
+220        		if first.ProductId then SubOrderQty=0;
+221        			SubOrderQty+ OrderQty;
+222        		if last.ProductId;
+223        	if last.ProductId;
+224        format subtotal dollar11.2;
+225        run;
+226        */
+227
+228        /**************************** STEP 4 - 	Data Analysis  ****************************/
+229
+230
+231        proc sort data=advworks.salesanalysis out=sales_color;
+232        	by color;
+233        run;
+NOTE: PROC SORT data=ADVWORKS.SALESANALYSIS
+
+NOTE: There were 8 observations read from the data set ADVWORKS.SALESANALYSIS.
+NOTE: The data set WORK.SALES_COLOR has 8 observations and 9 variables.
+NOTE: PROC SORT statement used.
+234
+235        /* 1.	How many Red color Helmets are sold in 2013 and 2014? */
+236        Title 'Total sale of Red color Helmet';
+237
+238        proc print data=sales_color;
+239        	sum suborderqty;
+240        	where name='Sport-100 Helmet, Red';
+241        run;
+NOTE: PROC PRINT data=WORK.SALES_COLOR
+
+NOTE: PROC PRINT completed: 1 observations printed, 9 variables
+
+NOTE: There were 1 observations read from the data set WORK.SALES_COLOR.
+      WHERE name='Sport-100 Helmet, Red';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+242
+243        /* A. 4657 */
+244
+245
+246        /* 	How many items sold in 2013 and 2014 have a Multi color? */
+247
+248        title 'Total number of sale of Multi color products ';
+249
+250        proc print data=sales_color;
+251        	sum suborderqty;
+252        	where color='Multi';
+253        run;
+NOTE: PROC PRINT data=WORK.SALES_COLOR
+
+NOTE: PROC PRINT completed: 2 observations printed, 9 variables
+
+NOTE: There were 2 observations read from the data set WORK.SALES_COLOR.
+      WHERE color='Multi';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+254
+255        /* A.  15009 */
+256
+257
+258        /*  What is the combined Sales total for all the helmets sold in 2013 and 2014? */
+259
+260
+261        title 'Total sales revenue of Helmet';
+262        proc print data=sales_color;
+263        	where find(name, "Helmet", "i");
+264        	sum subtotal;
+265        run;
+NOTE: PROC PRINT data=WORK.SALES_COLOR
+
+NOTE: PROC PRINT completed: 2 observations printed, 9 variables
+
+NOTE: There were 2 observations read from the data set WORK.SALES_COLOR.
+      WHERE FIND(name, 'Helmet', 'i');
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+266
+267        /* A. $381,800.34 */
+268
+269
+270        /* 	How many Yellow Color Touring-1000 where sold in 2013 and 2014? */
+271        proc print data=sales_color;
+272        	sum suborderqty;
+273        	where name contains ('Touring-1000 Yellow');
+274        run;
+NOTE: PROC PRINT data=WORK.SALES_COLOR
+
+NOTE: PROC PRINT completed: 1 observations printed, 9 variables
+
+NOTE: There were 1 observations read from the data set WORK.SALES_COLOR.
+      WHERE name contains 'Touring-1000 Yellow';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+275
+276        /* A. 3168 */
+277
+278        /*	What was the total sales in 2013 and 2014? */
+279
+280        Title 'Total sales in the year 2013 and 2014';
+281        proc print data=sales_color;
+282        	sum subtotal;
+283        	format subtotal dollar11.2;
+284        run;
+NOTE: PROC PRINT data=WORK.SALES_COLOR
+
+NOTE: PROC PRINT completed: 8 observations printed, 9 variables
+
+NOTE: There were 8 observations read from the data set WORK.SALES_COLOR.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+285
+286        /*  $63680407.86  */
+287
+288        /* Barchart  */
+289
+290        proc sgplot data = advworks.salesanalysis;
+291        vbar color;
+292        title 'Sales by Color';
+293        run;
+NOTE: PROC SGPLOT data=ADVWORKS.SALESANALYSIS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+294
+295        /******************************************************************************/
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
