@@ -1,0 +1,414 @@
+                                                   Listing of Product              10:18 Tuesday, December 1, 2026     1
+
+                          Product                               Product               List
+                   Obs      ID       Name                       Number       Color    Price     Size
+
+                    1       707      Sport-100 Helmet, Red      HL-U509-R    Red      $34.99
+                    2       708      Sport-100 Helmet, Black    HL-U509      Black    $34.99
+                    3       709      Mountain Bike Socks, M     SO-B909-M    White    $9.50      M
+                    4       710      Mountain Bike Socks, L     SO-B909-L    White    $9.50      L
+                    5       711      Sport-100 Helmet, Blue     HL-U509-B    Blue     $34.99
+
+
+                                          Contents and Description for Product     10:18 Tuesday, December 1, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ADVWORKS.PRODUCT       Observations          10
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 10:18:07    Deleted Observations  0
+                          Last Modified        12/01/2026 10:18:07    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Filename           ././product.parquet
+                                         Release Created    1.5.131
+                                         Host Created       LINUX
+                                         Inode Number       9241532
+                                         Access Permission  rw-r--r--
+                                         File Size (bytes)  5561
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable         Type    Len
+
+                                           4    Color            Char      8
+                                           5    ListPrice        Char     12
+                                           2    Name             Char     40
+                                           1    ProductID        Char      4
+                                           3    ProductNumber    Char     12
+                                           6    Size             Char      4
+
+
+                                              Listing of SalesOrderDetail          10:18 Tuesday, December 1, 2026     3
+
+                                     Sales
+                            Sales    Order
+                            Order    Detail    Order    Product    Unit      Line       Modified
+                     Obs     ID        ID       Qty       ID       Price     Total      Date
+
+                      1     43659      1         2        707      $34.99    $69.98     2013-05-30
+                      2     43660      2         5        708      $34.99    $174.95    2013-06-01
+                      3     43661      3         3        709      $9.50     $28.50     2013-07-14
+                      4     43662      4         1        712      $8.99     $8.99      2013-08-02
+                      5     43663      5         4        714      $49.99    $199.96    2014-01-20
+
+
+                                     Contents and Description for SalesOrderDetail                                     4
+                                                                                   10:18 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                       Data Set Name        ADVWORKS.SALESORDERDETAIL    Observations          12
+                       Member Type          DATA                         Variables             7
+                       Engine               PARQUET                      Indexes               0
+                       Created              12/01/2026 10:18:07          Deleted Observations  0
+                       Last Modified        12/01/2026 10:18:07          Compressed            NO
+                       Protection                                        Sorted                NO
+                       Data Set Type
+                       Label
+                       Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                    Filename           ././salesorderdetail.parquet
+                                    Release Created    1.5.131
+                                    Host Created       LINUX
+                                    Inode Number       9241534
+                                    Access Permission  rw-r--r--
+                                    File Size (bytes)  6384
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         6    LineTotal             Char     14
+                                         7    ModifiedDate          Char     10
+                                         3    OrderQty              Char      4
+                                         4    ProductID             Char      4
+                                         2    SalesOrderDetailID    Char      6
+                                         1    SalesOrderID          Char      6
+                                         5    UnitPrice             Char     14
+
+
+                                                Listing of Product_Clean           10:18 Tuesday, December 1, 2026     5
+
+                              Product                               Product               List
+                       Obs      ID       Name                       Number       Color    Price
+
+                        1       707      Sport-100 Helmet, Red      HL-U509-R    Red      $34.99
+                        2       708      Sport-100 Helmet, Black    HL-U509      Black    $34.99
+                        3       709      Mountain Bike Socks, M     SO-B909-M    White    $9.50
+                        4       710      Mountain Bike Socks, L     SO-B909-L    White    $9.50
+                        5       711      Sport-100 Helmet, Blue     HL-U509-B    Blue     $34.99
+
+
+                                          Contents and Description for Product     10:18 Tuesday, December 1, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                        Data Set Name        ADVWORKS.PRODUCT_CLEAN    Observations          10
+                        Member Type          DATA                      Variables             5
+                        Engine               PARQUET                   Indexes               0
+                        Created              12/01/2026 10:18:07       Deleted Observations  0
+                        Last Modified        12/01/2026 10:18:07       Compressed            NO
+                        Protection                                     Sorted                NO
+                        Data Set Type
+                        Label
+                        Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                      Filename           ././product_clean.parquet
+                                      Release Created    1.5.131
+                                      Host Created       LINUX
+                                      Inode Number       9241537
+                                      Access Permission  rw-r--r--
+                                      File Size (bytes)  4830
+
+
+                                              Variables in Creation Order
+
+                                           #    Variable         Type    Len
+
+                                           1    ProductID        Char      4
+                                           2    Name             Char     40
+                                           3    ProductNumber    Char     12
+                                           4    Color            Char      8
+                                           5    ListPrice        Char     12
+
+
+                                          Contents and Description for Product     10:18 Tuesday, December 1, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                            Color     Frequency    Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            Black             1     10.00            1        10.00
+                            Blue              1     10.00            2        20.00
+                            Multi             2     20.00            4        40.00
+                            NA                1     10.00            5        50.00
+                            Red               1     10.00            6        60.00
+                            Silver            1     10.00            7        70.00
+                            White             2     20.00            9        90.00
+                            Yellow            1     10.00           10       100.00
+
+                                                Listing of Product_Clean           10:18 Tuesday, December 1, 2026     8
+
+                       Product                               Product
+                Obs      ID       Name                       Number       Color               ListPrice
+
+                 1       707      Sport-100 Helmet, Red      HL-U509-R    Red                    $34.99
+                 2       708      Sport-100 Helmet, Black    HL-U509      Black                  $34.99
+                 3       709      Mountain Bike Socks, M     SO-B909-M    White                   $9.50
+                 4       710      Mountain Bike Socks, L     SO-B909-L    White                   $9.50
+                 5       711      Sport-100 Helmet, Blue     HL-U509-B    Blue                   $34.99
+
+
+                                           Listing of SalesOrderDetail_Clean       10:18 Tuesday, December 1, 2026     9
+
+                                     Sales
+                            Sales    Order
+                            Order    Detail    Order    Product    Unit      Line       Modified
+                     Obs     ID        ID       Qty       ID       Price     Total      Date
+
+                      1     43659      1         2        707      $34.99    $69.98     2013-05-30
+                      2     43660      2         5        708      $34.99    $174.95    2013-06-01
+                      3     43661      3         3        709      $9.50     $28.50     2013-07-14
+                      4     43662      4         1        712      $8.99     $8.99      2013-08-02
+                      5     43663      5         4        714      $49.99    $199.96    2014-01-20
+
+
+                                     Contents and Description for SalesOrderDetail                                    10
+                                                                                   10:18 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                    Data Set Name        ADVWORKS.SALESORDERDETAIL_CLEAN    Observations          12
+                    Member Type          DATA                               Variables             7
+                    Engine               PARQUET                            Indexes               0
+                    Created              12/01/2026 10:18:07                Deleted Observations  0
+                    Last Modified        12/01/2026 10:18:07                Compressed            NO
+                    Protection                                              Sorted                NO
+                    Data Set Type
+                    Label
+                    Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                 Filename           ././salesorderdetail_clean.parquet
+                                 Release Created    1.5.131
+                                 Host Created       LINUX
+                                 Inode Number       9241542
+                                 Access Permission  rw-r--r--
+                                 File Size (bytes)  6388
+
+
+                                               Variables in Creation Order
+
+                                         #    Variable              Type    Len
+
+                                         1    SalesOrderID          Char      6
+                                         2    SalesOrderDetailID    Char      6
+                                         3    OrderQty              Char      4
+                                         4    ProductID             Char      4
+                                         5    UnitPrice             Char     14
+                                         6    LineTotal             Char     14
+                                         7    ModifiedDate          Char     10
+
+
+                                           Listing of SalesOrderDetail_Clean       10:18 Tuesday, December 1, 2026    11
+
+                        Sales
+               Sales    Order
+               Order    Detail    Product      Modified                                                    Order
+        Obs     ID        ID        ID             Date               UnitPrice               LineTotal     Qty
+
+         1     43659      1         707      05/30/2013                  $34.99                  $69.98      2
+         2     43660      2         708      06/01/2013                  $34.99                 $174.95      5
+         3     43661      3         709      07/14/2013                   $9.50                  $28.50      3
+         4     43662      4         712      08/02/2013                   $8.99                   $8.99      1
+         5     43663      5         714      01/20/2014                  $49.99                 $199.96      4
+
+
+                                     Contents and Description for SalesOrderDetail                                    12
+                                                                                   10:18 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                    Data Set Name        ADVWORKS.SALESORDERDETAIL_CLEAN    Observations          12
+                    Member Type          DATA                               Variables             7
+                    Engine               PARQUET                            Indexes               0
+                    Created              12/01/2026 10:18:07                Deleted Observations  0
+                    Last Modified        12/01/2026 10:18:07                Compressed            NO
+                    Protection                                              Sorted                NO
+                    Data Set Type
+                    Label
+                    Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                 Filename           ././salesorderdetail_clean.parquet
+                                 Release Created    1.5.131
+                                 Host Created       LINUX
+                                 Inode Number       9241544
+                                 Access Permission  rw-r--r--
+                                 File Size (bytes)  6045
+
+
+                                               Variables in Creation Order
+
+                                  #    Variable              Type    Len    Format
+
+                                  1    SalesOrderID          Char      6
+                                  2    SalesOrderDetailID    Char      6
+                                  3    ProductID             Char      4
+                                  4    ModifiedDate          Num       8    MMDDYY10.
+                                  5    UnitPrice             Num       8    DOLLAR20.2
+                                  6    LineTotal             Num       8    DOLLAR20.2
+                                  7    OrderQty              Num       8
+
+
+                                           Listing of SalesOrderDetail_Clean       10:18 Tuesday, December 1, 2026    13
+
+                        Sales
+               Sales    Order
+               Order    Detail    Product      Modified                                                    Order
+        Obs     ID        ID        ID             Date               UnitPrice               LineTotal     Qty
+
+         1     43659      1         707      05/30/2013                  $34.99                  $69.98      2
+         2     43660      2         708      06/01/2013                  $34.99                 $174.95      5
+         3     43661      3         709      07/14/2013                   $9.50                  $28.50      3
+         4     43662      4         712      08/02/2013                   $8.99                   $8.99      1
+         5     43663      5         714      01/20/2014                  $49.99                 $199.96      4
+
+
+                                                Listing of SalesDetails            10:18 Tuesday, December 1, 2026    14
+
+         Product     Modified                                                 Order
+   Obs     ID            Date              UnitPrice              LineTotal    Qty    Name                      Color
+
+    1      707     05/30/2013                 $34.99                 $69.98     2     Sport-100 Helmet, Red     Red
+    2      707     04/18/2014                 $34.99                $209.94     6     Sport-100 Helmet, Red     Red
+    3      708     06/01/2013                 $34.99                $174.95     5     Sport-100 Helmet, Black   Black
+    4      709     07/14/2013                  $9.50                 $28.50     3     Mountain Bike Socks, M    White
+    5      712     08/02/2013                  $8.99                  $8.99     1     AWC Logo Cap              Multi
+
+
+                                                Listing of SalesAnalysis           10:18 Tuesday, December 1, 2026    15
+
+                   M
+                   o                                                                                                 S
+                   d                                                                                                 u
+      P            i                     U                     L                                                     b
+      r            f                     n                     i  O                                               S  O
+      o            i                     i                     n  r                                               u  r
+      d            e                     t                     e  d                                               b  d
+      u            d                     P                     T  e                                C              T  e
+      c            D                     r                     o  r              N                 o              o  r
+  O   t            a                     i                     t  Q              a                 l              t  Q
+  b   I            t                     c                     a  t              m                 o              a  t
+  s   D            e                     e                     l  y              e                 r              l  y
+
+  1  707  04/18/2014                $34.99               $209.94  6  Sport-100 Helmet, Red       Red        $279.92  8
+  2  708  06/01/2013                $34.99               $174.95  5  Sport-100 Helmet, Black     Black      $174.95  5
+  3  709  07/14/2013                 $9.50                $28.50  3  Mountain Bike Socks, M      White       $28.50  3
+  4  712  07/22/2014                 $8.99                $62.93  7  AWC Logo Cap                Multi       $71.92  8
+  5  714  01/20/2014                $49.99               $199.96  4  Long-Sleeve Logo Jersey, M  Multi      $299.94  6
+
+
+                                             Total sale of Red color Helmet        10:18 Tuesday, December 1, 2026    16
+
+                                                                                                                  Sub
+      Product   Modified                                           Order                                         Order
+  Obs   ID          Date            UnitPrice            LineTotal  Qty  Name                  Color    SubTotal  Qty
+
+   5    707   04/18/2014               $34.99              $209.94   6   Sport-100 Helmet, Red  Red      $279.92   8
+                                                                                                                 =====
+                                                                                                                   8
+
+
+                                     Total number of sale of Multi color products                                     17
+                                                                                   10:18 Tuesday, December 1, 2026
+
+                  M
+                  o                                                                                                  S
+                  d                                                                                                  u
+     P            i                     U                     L                                                      b
+     r            f                     n                     i  O                                               S   O
+     o            i                     i                     n  r                                               u   r
+     d            e                     t                     e  d                                               b   d
+     u            d                     P                     T  e                                C              T   e
+     c            D                     r                     o  r              N                 o              o   r
+ O   t            a                     i                     t  Q              a                 l              t   Q
+ b   I            t                     c                     a  t              m                 o              a   t
+ s   D            e                     e                     l  y              e                 r              l   y
+
+ 2  712  07/22/2014                 $8.99                $62.93  7  AWC Logo Cap                Multi       $71.92   8
+ 3  714  01/20/2014                $49.99               $199.96  4  Long-Sleeve Logo Jersey, M  Multi      $299.94   6
+                                                                                                                    ==
+                                                                                                                    14
+
+
+                                             Total sales revenue of Helmet         10:18 Tuesday, December 1, 2026    18
+
+                                                                                                                   Sub
+     Product   Modified                                           Order                                           Order
+ Obs   ID          Date            UnitPrice            LineTotal  Qty  Name                    Color    SubTotal  Qty
+
+  1    708   06/01/2013               $34.99              $174.95   5   Sport-100 Helmet, Black Black     $174.95   5
+  5    707   04/18/2014               $34.99              $209.94   6   Sport-100 Helmet, Red   Red       $279.92   8
+                                                                                                      ===========
+                                                                                                          $454.87
+
+
+                                             Total sales revenue of Helmet         10:18 Tuesday, December 1, 2026    19
+
+                                                                                                                   Sub
+    Product   Modified                                           Order                                            Order
+Obs   ID          Date            UnitPrice            LineTotal  Qty  Name                    Color     SubTotal  Qty
+
+ 8    780   03/05/2014            $2,384.07            $4,768.14   2   Touring-1000 Yellow, 46 Yellow   $4,768.14   2
+                                                                                                                  =====
+                                                                                                                    2
+
+
+                                         Total sales in the year 2013 and 2014     10:18 Tuesday, December 1, 2026    20
+
+                  M
+                  o                                                                                                  S
+                  d                                                                                                  u
+     P            i                     U                     L                                                      b
+     r            f                     n                     i  O                                                S  O
+     o            i                     i                     n  r                                                u  r
+     d            e                     t                     e  d                                                b  d
+     u            d                     P                     T  e                                C               T  e
+     c            D                     r                     o  r              N                 o               o  r
+ O   t            a                     i                     t  Q              a                 l               t  Q
+ b   I            t                     c                     a  t              m                 o               a  t
+ s   D            e                     e                     l  y              e                 r               l  y
+
+ 1  708  06/01/2013                $34.99               $174.95  5  Sport-100 Helmet, Black     Black       $174.95  5
+ 2  712  07/22/2014                 $8.99                $62.93  7  AWC Logo Cap                Multi        $71.92  8
+ 3  714  01/20/2014                $49.99               $199.96  4  Long-Sleeve Logo Jersey, M  Multi       $299.94  6
+ 4  836  06/09/2014               $594.83             $1,784.49  3  ML Road Frame, 44           NA        $1,784.49  3
+ 5  707  04/18/2014                $34.99               $209.94  6  Sport-100 Helmet, Red       Red         $279.92  8
+ 6  771  02/11/2014             $3,399.99             $3,399.99  1  Mountain-100 Silver, 38     Silver    $3,399.99  1
+ 7  709  07/14/2013                 $9.50                $28.50  3  Mountain Bike Socks, M      White        $28.50  3
+ 8  780  03/05/2014             $2,384.07             $4,768.14  2  Touring-1000 Yellow, 46     Yellow    $4,768.14  2
+                                                                                                        ===========
+                                                                                                         $10,807.85
+

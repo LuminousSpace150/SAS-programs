@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T10:18:18.170875Z",
+  "_captured_run_id": "r_5e7e15e28c37452a9d26c39f77cbf144",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ADVWORKS.PRODUCT has 10 observations and 6 variables.",
+    "NOTE: The data set ADVWORKS.SALESORDERDETAIL has 12 observations and 7 variables.",
+    "NOTE: The data set ADVWORKS.PRODUCT_CLEAN has 10 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
